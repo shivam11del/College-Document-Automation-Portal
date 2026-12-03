@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: college-portal-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: college_portal
+      MYSQL_USER: portal_user
+      MYSQL_PASSWORD: portal_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - portal_mysql_data:/var/lib/mysql
+volumes:
+  portal_mysql_data:
